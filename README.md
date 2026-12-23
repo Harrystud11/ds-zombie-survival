@@ -2,7 +2,7 @@
 
 An original 2D top-down zombie survival shooter for the Nintendo DS, built with
 [libnds](https://github.com/devkitPro/libnds) / devkitARM. Four survivors, three
-AI teammates, endless zombie waves, three maps and four weapons. Last as long as
+AI teammates, endless zombie waves, three maps and five weapons. Last as long as
 you can.
 
 ## Download
@@ -81,15 +81,16 @@ Whoever you pick, the other three are your AI teammates.
 | **Pistol** | 12 rounds, infinite reserve | Starting weapon, auto-reloads when empty |
 | **Shotgun** | 6 shells | 6 pellets per shot, big damage up close, slow |
 | **SMG** | 30 rounds | Fast fire, 30-round mags |
+| **Rifle** | 24 rounds | Full-auto assault rifle: harder hits and longer range than the SMG, bigger mag than the shotgun, slower reload |
 | **Axe** | melee | Swing hits every zombie in a ~65 degree arc in front of you (65 damage), no ammo |
 
-Weapons, ammo and med kits appear as pickups during play and in supply drops.
+Pickups: shotgun, SMG, rifle, axe, ammo and med kits. They appear during play and in supply drops. The rifle sits between the shotgun and the SMG: more damage per shot and more range than the SMG, a 24-round mag, full-auto fire and a slower reload.
 Walk onto a pickup and press **B** (or the on-screen B button) to take it. When
 you carry a second weapon, **X** swaps between the pistol and that weapon.
 
 ### Pickups and score
 
-- Weapons, ammo boxes (shotgun +12, SMG +60) and med kits (max 3 carried).
+- Weapons, ammo boxes (shotgun +12, SMG +60, rifle +36) and med kits (max 3 carried).
 - Heal with **Y**: med kits heal 55 HP (75 for Mara).
 - Score: walker 100, runner 150, hulk 500, wave clear 250 x wave number,
   revive +100, pickup +25.
