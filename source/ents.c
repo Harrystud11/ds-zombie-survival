@@ -305,7 +305,7 @@ static int apply_pickup(Survivor *s, int kind)
 		s->medkits++;
 		return 1;
 	case P_AMMO:
-		if (!(s->owned & ((1u << W_SHOTGUN) | (1u << W_SMG)))) {
+		if (!(s->owned & ((1u << W_SHOTGUN) | (1u << W_SMG) | (1u << W_RIFLE)))) {
 			s->owned |= 1u << W_SMG;
 			s->ammo[W_SMG] = wdef[W_SMG].mag;
 			s->spare[W_SMG] = 60;
@@ -313,6 +313,7 @@ static int apply_pickup(Survivor *s, int kind)
 		} else {
 			s->spare[W_SHOTGUN] += 12; if (s->spare[W_SHOTGUN] > 30) s->spare[W_SHOTGUN] = 30;
 			s->spare[W_SMG] += 60; if (s->spare[W_SMG] > 150) s->spare[W_SMG] = 150;
+			s->spare[W_RIFLE] += 36; if (s->spare[W_RIFLE] > 120) s->spare[W_RIFLE] = 120;
 		}
 		return 1;
 	case P_SHOTGUN:
@@ -326,6 +327,12 @@ static int apply_pickup(Survivor *s, int kind)
 		s->ammo[W_SMG] = wdef[W_SMG].mag;
 		s->spare[W_SMG] += 60; if (s->spare[W_SMG] > 150) s->spare[W_SMG] = 150;
 		s->weapon = W_SMG; s->reload = 0; s->swingAnim = 0;
+		return 1;
+	case P_RIFLE:
+		s->owned |= 1u << W_RIFLE;
+		s->ammo[W_RIFLE] = wdef[W_RIFLE].mag;
+		s->spare[W_RIFLE] += 48; if (s->spare[W_RIFLE] > 120) s->spare[W_RIFLE] = 120;
+		s->weapon = W_RIFLE; s->reload = 0; s->swingAnim = 0;
 		return 1;
 	case P_AXE:
 		s->owned |= 1u << W_AXE;
@@ -479,13 +486,14 @@ void update_player(void)
 			}
 			p->ammo[wp]--;
 			p->fireCd = char_rate(playerIdx, w->rate);
-			if (wp == W_SHOTGUN) shake = 4; else if (wp == W_PISTOL) shake = 1;
+			if (wp == W_SHOTGUN) shake = 4; else if (wp == W_RIFLE) shake = 2; else if (wp == W_PISTOL) shake = 1;
 			for (k = 0; k < 3; k++)
 				spawn_fx(p->x + ((p->aimx * 11 * FP) >> 8), p->y + ((p->aimy * 11 * FP) >> 8),
 				         p->aimx * (1 + rnd(2)) + rnd(160) - 80, p->aimy * (1 + rnd(2)) + rnd(160) - 80,
 				         5, RGB(255, 224, 110), 2);
 			if (wp == W_PISTOL) sfx_lim(sfx_pistol, sfx_pistol_len, 90, &cdGun, 2);
 			else if (wp == W_SHOTGUN) sfx_lim(sfx_shotgun, sfx_shotgun_len, 95, &cdGun, 4);
+			else if (wp == W_RIFLE) sfx_lim(sfx_rifle, sfx_rifle_len, 92, &cdGun, 3);
 			else sfx_lim(sfx_smg, sfx_smg_len, 80, &cdGun, 2);
 		} else {
 			start_reload(p);
