@@ -178,6 +178,7 @@ const WeaponDef wdef[W_COUNT] = {
 	{ "PISTOL",  12, 20, 1,  3, 10, 42, 9, 3, 0, 260 },
 	{ "SHOTGUN",  6, 14, 6, 26, 30, 70, 8, 7, 0, 120 },
 	{ "SMG",     30, 11, 1,  7,  4, 55, 9, 2, 0, 250 },
+	{ "RIFLE",   24, 19, 1,  4,  6, 80, 11, 4, 0, 300 },
 	{ "AXE",      0, 65, 0,  0, 22,  0, 0, 8, 1, 36 },
 };
 
@@ -579,8 +580,9 @@ void spawn_random_pickup(void)
 	else if (r < 70) kind = P_AMMO;
 	else {
 		int w = rnd(100);
-		if (w < 34) kind = P_SHOTGUN;
-		else if (w < 68) kind = P_SMG;
+		if (w < 28) kind = P_SHOTGUN;
+		else if (w < 54) kind = P_SMG;
+		else if (w < 78) kind = P_RIFLE;
 		else kind = P_AXE;
 	}
 	spawn_pickup(kind, x, y);
@@ -595,14 +597,16 @@ void drop_supplies(void)
 		if (find_free_spot(&x, &y, 22, 40)) spawn_pickup(P_AXE, x, y);
 		if (find_free_spot(&x, &y, 26, 46)) spawn_pickup(P_MEDKIT, x, y);
 		if (find_free_spot(&x, &y, 30, 52)) spawn_pickup(p->owned & (1u << W_AXE) ? P_SHOTGUN : P_AMMO, x, y);
+		if (find_free_spot(&x, &y, 34, 58)) spawn_pickup(P_RIFLE, x, y);
 		return;
 	}
 	if (find_free_spot(&x, &y, 36, 90)) spawn_pickup(P_MEDKIT, x, y);
 	if (find_free_spot(&x, &y, 40, 100)) {
 		k = rnd(100);
-		if (k < 28) spawn_pickup(P_SHOTGUN, x, y);
-		else if (k < 56) spawn_pickup(P_SMG, x, y);
-		else if (k < 82) spawn_pickup(P_AMMO, x, y);
+		if (k < 22) spawn_pickup(P_SHOTGUN, x, y);
+		else if (k < 42) spawn_pickup(P_SMG, x, y);
+		else if (k < 64) spawn_pickup(P_RIFLE, x, y);
+		else if (k < 88) spawn_pickup(P_AMMO, x, y);
 		else spawn_pickup(P_AXE, x, y);
 	}
 	/* extra med kit when the squad is hurt */
