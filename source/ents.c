@@ -522,7 +522,7 @@ void update_ai(int i)
 			d = dist_fp(s->x, s->y, v->x, v->y);
 			if (d > 14 * FP) {
 				s->facex = s->aimx; s->facey = s->aimy;
-				move_ai(s, s->aimx, s->aimy, 17);
+				move_ai(s, s->aimx, s->aimy, 51);
 				s->anim++;
 			} else s->anim = 0;
 			return;
@@ -552,7 +552,7 @@ void update_ai(int i)
 		s->facex = s->aimx; s->facey = s->aimy;
 		d = dist_fp(s->x, s->y, z->x, z->y);
 		if (d > 58 * FP) {
-			move_ai(s, s->aimx, s->aimy, 17);
+			move_ai(s, s->aimx, s->aimy, 51);
 			s->anim++;
 		} else s->anim = 0;
 		if (s->fireCd <= 0 && has_los(s->x, s->y, z->x, z->y)) {
@@ -575,7 +575,7 @@ void update_ai(int i)
 			int ax = dx, ay = dy;
 			norm256(&ax, &ay);
 			s->facex = ax; s->facey = ay;
-			move_ai(s, ax, ay, 17);
+			move_ai(s, ax, ay, 51);
 			s->anim++;
 		} else s->anim = 0;
 	}
