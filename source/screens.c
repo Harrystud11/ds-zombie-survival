@@ -101,7 +101,7 @@ void render_title(u16 *fb)
 	/* the squad lined up */
 	for (k = 0; k < 4; k++) {
 		draw_survivor_sprite(fb, 44 + k * 30 + ((frameCount >> 5) & 1), 148 + (k & 1) * 2, k, 256, 30,
-		                     (frameCount >> 3) + k * 6, 1, 0, k == 1 ? W_SHOTGUN : (k == 2 ? W_AXE : W_PISTOL), k == 0);
+		                     (frameCount >> 3) + k * 6, 1, 0, k == 1 ? W_SHOTGUN : (k == 2 ? W_RIFLE : W_PISTOL), k == 0);
 	}
 
 	/* logo */
@@ -126,7 +126,7 @@ void draw_sub_title(u16 *fb)
 	gfx_text(fb, 8, y += 16, "D-PAD: MOVE (AUTO-AIM AT NEAREST ZOMBIE)", RGB(214, 220, 232), 1);
 	gfx_text(fb, 8, y += 11, "A: SHOOT / AXE SWING", RGB(214, 220, 232), 1);
 	gfx_text(fb, 8, y += 11, "B: PICK UP / HOLD NEAR FRIEND TO REVIVE", RGB(214, 220, 232), 1);
-	gfx_text(fb, 8, y += 11, "X: SWAP WEAPON (PISTOL SHOTGUN SMG AXE)", RGB(214, 220, 232), 1);
+	gfx_text(fb, 8, y += 11, "X: SWAP WEAPON (PISTOL SHOTGUN SMG RIFLE AXE)", RGB(214, 220, 232), 1);
 	gfx_text(fb, 8, y += 11, "Y: USE MED KIT", RGB(214, 220, 232), 1);
 	gfx_text(fb, 8, y += 11, "START: PAUSE", RGB(214, 220, 232), 1);
 	gfx_hline(fb, 8, y += 10, 240, RGB(60, 64, 88));
@@ -237,7 +237,7 @@ void draw_sub_mapsel(u16 *fb)
 	gfx_text(fb, 10, 84, "SPRINTERS - FAST AND WEAK (WAVE 2+)", RGB(190, 200, 215), 1);
 	gfx_text(fb, 10, 95, "HULKS - HUGE AND BRUTAL (WAVE 4+)", RGB(190, 200, 215), 1);
 	gfx_text(fb, 10, 112, "SUPPLY DROPS:", RGB(255, 170, 90), 1);
-	gfx_text(fb, 10, 123, "MED KITS, AMMO, SHOTGUN, SMG, AXE", RGB(190, 200, 215), 1);
+	gfx_text(fb, 10, 123, "MED KITS, AMMO, SHOTGUN, SMG, RIFLE, AXE", RGB(190, 200, 215), 1);
 	gfx_text(fb, 10, 140, "HOLD B BY A DOWNED FRIEND TO REVIVE THEM.", RGB(214, 220, 232), 1);
 	gfx_text(fb, 10, 151, "IF EVERYONE GOES DOWN, THE RUN IS OVER.", RGB(214, 220, 232), 1);
 	gfx_text(fb, 10, 163, "AUTO-AIM LOCKS ONTO THE NEAREST ZOMBIE.", RGB(150, 160, 180), 1);
