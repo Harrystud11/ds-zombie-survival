@@ -78,6 +78,9 @@ sfx['sfx_shotgun'] = fin(mix(noise_burst(int(0.30 * RATE), decay=0.35, vol=0.9),
 # smg burst shot: lighter, higher
 sfx['sfx_smg'] = fin(mix(noise_burst(int(0.075 * RATE), decay=0.2, vol=0.6),
                          sweep(int(0.075 * RATE), 620, 160, curve=0.6, duty=0.25, noise=0.2, vol=0.6)))
+# assault rifle shot: mid crack with a short body
+sfx['sfx_rifle'] = fin(mix(noise_burst(int(0.14 * RATE), decay=0.24, vol=0.75),
+                           sweep(int(0.14 * RATE), 330, 85, curve=0.7, duty=0.4, noise=0.25, vol=0.7)))
 # axe whoosh
 sfx['sfx_swing'] = fin(noise_burst(int(0.17 * RATE), decay=0.5, noise=0.85, tone=0.15, f0=260, f1=90, vol=0.7), 0.8)
 # axe chops into a zombie
