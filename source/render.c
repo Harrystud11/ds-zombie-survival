@@ -58,7 +58,6 @@ void draw_survivor_sprite(u16 *fb, int sx, int sy, int ch, int ax, int ay, int a
 	/* torso */
 	gfx_ellipse(fb, sx, sy, 6 * sc, 5 * sc, body);
 	gfx_ellipse(fb, sx - fx0, sy - fy0, 4 * sc, 3 * sc, trim);
-	gfx_ellipse(fb, sx - fx0, sy - fy0, 4 * sc, 3 * sc, trim);
 	/* arms and hands */
 	for (i = -1; i <= 1; i += 2) {
 		int ox = (px * i * 6 * sc + ax * 4 * sc) >> 8;
