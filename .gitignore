@@ -1,0 +1,11 @@
+build/
+*.o
+*.elf
+*.map
+*.dsi
+# generated at build time
+source/sfx_data.c
+source/sfx.h
+source/music_data.c
+source/music.h
+*.nds
