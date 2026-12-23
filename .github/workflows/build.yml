@@ -50,3 +50,4 @@ jobs:
             **Controls:** D-pad move, A shoot / axe, B revive or pick up (hold to revive), X switch weapon, Y use med kit, START pause. The touch screen shows the HUD and has on-screen buttons.
 
             **Content:** 4 survivors (you + 3 AI teammates), 3 maps (Crossroads, Hollow Farm, Meridian Mall), 5 weapons (pistol, shotgun, SMG, assault rifle, axe), med kits, downed-and-revive co-op, endless zombie waves that get harder.
+          files: zombiesurvival.nds
