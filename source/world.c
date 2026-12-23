@@ -168,7 +168,7 @@ const u16 char_body[N_SURV] = { RGB(198, 58, 52), RGB(52, 108, 200), RGB(40, 156
 const u16 char_trim[N_SURV] = { RGB(120, 30, 30), RGB(28, 58, 120), RGB(20, 90, 84), RGB(130, 86, 22) };
 const u16 char_hair[N_SURV] = { RGB(58, 36, 24), RGB(30, 30, 36), RGB(150, 44, 120), RGB(64, 46, 30) };
 
-int char_speed(int ch) { return ch == 2 ? 23 : 20; }        /* IVY moves 15% faster */
+int char_speed(int ch) { return ch == 2 ? 69 : 60; }        /* 3x speed; IVY moves 15% faster */
 int char_maxhp(int ch) { return ch == 3 ? 125 : 100; }      /* TATE has more health */
 int char_heal(int ch) { return ch == 0 ? 75 : 55; }         /* MARA heals more */
 int char_rate(int ch, int rate) { return ch == 1 ? (rate * 85) / 100 : rate; } /* DEX fires faster */
@@ -611,7 +611,7 @@ void drop_supplies(void)
 	}
 	/* extra med kit when the squad is hurt */
 	if (count_standing() < N_SURV || p->hp < p->maxhp / 2) {
-		if (find_free_spot(&x, &y, 30, 70)) spawn_pickup(P_MEDKIT, x, y);
+		if (find_free_spot(&x, &y, 30, 74)) spawn_pickup(P_MEDKIT, x, y);
 	}
 }
 
