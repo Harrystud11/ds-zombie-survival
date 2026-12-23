@@ -58,6 +58,7 @@ void draw_survivor_sprite(u16 *fb, int sx, int sy, int ch, int ax, int ay, int a
 	/* torso */
 	gfx_ellipse(fb, sx, sy, 6 * sc, 5 * sc, body);
 	gfx_ellipse(fb, sx - fx0, sy - fy0, 4 * sc, 3 * sc, trim);
+	gfx_ellipse(fb, sx - fx0, sy - fy0, 4 * sc, 3 * sc, trim);
 	/* arms and hands */
 	for (i = -1; i <= 1; i += 2) {
 		int ox = (px * i * 6 * sc + ax * 4 * sc) >> 8;
@@ -93,11 +94,16 @@ void draw_survivor_sprite(u16 *fb, int sx, int sy, int ch, int ax, int ay, int a
 		for (i = -4 * sc; i <= 5 * sc; i += 2 * sc)
 			gfx_rect(fb, tx + ((px * i) >> 8) - sc, ty + ((py * i) >> 8) - sc, 2 * sc, 2 * sc, RGB(198, 204, 214));
 	} else {
-		int len = (weapon == W_SHOTGUN ? 14 : weapon == W_SMG ? 10 : 7) * sc;
+		int len = (weapon == W_SHOTGUN ? 14 : weapon == W_RIFLE ? 13 : weapon == W_SMG ? 10 : 7) * sc;
 		for (i = 0; i < len; i += 2 * sc)
 			gfx_rect(fb, gx + ((ax * i) >> 8) - sc, gy + ((ay * i) >> 8) - sc, 2 * sc, 2 * sc, RGB(46, 48, 58));
 		if (weapon == W_SHOTGUN)
 			gfx_rect(fb, gx + ((ax * 2 * sc) >> 8) - sc, gy + ((ay * 2 * sc) >> 8) - sc, 3 * sc, 3 * sc, RGB(126, 82, 44));
+		if (weapon == W_RIFLE) {
+			/* small magazine and green receiver stripe */
+			gfx_rect(fb, gx + ((ax * 5 * sc) >> 8) - sc, gy + ((ay * 5 * sc) >> 8) - sc, 2 * sc, 3 * sc, RGB(70, 150, 84));
+			gfx_rect(fb, gx + ((ax * 4 * sc + px * 3 * sc) >> 8) - sc, gy + ((ay * 4 * sc + py * 3 * sc) >> 8) - sc, 2 * sc, 3 * sc, RGB(28, 30, 38));
+		}
 	}
 }
 
@@ -157,7 +163,7 @@ static void draw_downed(u16 *fb, int sx, int sy, int ch, int dir, int dead)
 
 void draw_pickup_icon(u16 *fb, int sx, int sy, int kind, int pulse)
 {
-	static const u16 glow[5] = { RGB(240, 240, 240), RGB(240, 200, 70), RGB(240, 140, 60), RGB(100, 180, 255), RGB(230, 230, 240) };
+	static const u16 glow[6] = { RGB(240, 240, 240), RGB(240, 200, 70), RGB(240, 140, 60), RGB(100, 180, 255), RGB(230, 230, 240), RGB(120, 235, 150) };
 	gfx_ellipse(fb, sx + 1, sy + 5, 7, 3, RGB(14, 14, 22));
 	if ((pulse & 16) == 0) gfx_ring(fb, sx, sy, 11, glow[kind]);
 	switch (kind) {
@@ -175,7 +181,7 @@ void draw_pickup_icon(u16 *fb, int sx, int sy, int kind, int pulse)
 		gfx_rect(fb, sx + 3, sy - 3, 3, 6, RGB(240, 200, 70));
 		break;
 	default: {
-		u16 top = kind == P_SHOTGUN ? RGB(200, 110, 50) : kind == P_SMG ? RGB(70, 130, 210) : RGB(210, 210, 220);
+		u16 top = kind == P_SHOTGUN ? RGB(200, 110, 50) : kind == P_SMG ? RGB(70, 130, 210) : kind == P_RIFLE ? RGB(80, 180, 100) : RGB(210, 210, 220);
 		gfx_rect(fb, sx - 8, sy - 6, 16, 12, RGB(96, 66, 38));
 		gfx_frame(fb, sx - 8, sy - 6, 16, 12, RGB(52, 34, 18));
 		gfx_rect(fb, sx - 6, sy - 4, 12, 3, top);
@@ -184,6 +190,10 @@ void draw_pickup_icon(u16 *fb, int sx, int sy, int kind, int pulse)
 			gfx_rect(fb, sx + 4, sy - 1, 2, 6, RGB(214, 220, 230));
 		} else if (kind == P_SHOTGUN) {
 			gfx_rect(fb, sx - 5, sy + 1, 11, 2, RGB(200, 200, 210));
+		} else if (kind == P_RIFLE) {
+			gfx_rect(fb, sx - 6, sy + 1, 12, 2, RGB(200, 200, 210));
+			gfx_rect(fb, sx - 2, sy + 3, 2, 3, RGB(30, 30, 36));
+			gfx_rect(fb, sx + 4, sy, 2, 2, RGB(30, 30, 36));
 		} else {
 			gfx_rect(fb, sx - 5, sy + 1, 8, 2, RGB(200, 200, 210));
 			gfx_rect(fb, sx + 2, sy + 2, 2, 3, RGB(30, 30, 36));
@@ -217,10 +227,9 @@ void render_play(u16 *fb)
 	/* pickups */
 	for (i = 0; i < MAX_PICK; i++) {
 		Pickup *k = &pk[i];
-		int bobx, boby;
+		int boby;
 		if (!k->active) continue;
 		if (k->life < 5 * 60 && (frameCount & 8)) continue;
-		bobx = 0;
 		boby = sin_q((frameCount * 3 + i * 40) & 255) >> 7;
 		draw_pickup_icon(fb, k->x / FP - viewX, k->y / FP - viewY + boby, k->kind, frameCount + i * 8);
 	}
@@ -335,6 +344,7 @@ void render_play(u16 *fb)
 					case P_AMMO: msg = "B: TAKE AMMO"; break;
 					case P_SHOTGUN: msg = "B: TAKE SHOTGUN"; break;
 					case P_SMG: msg = "B: TAKE SMG"; break;
+					case P_RIFLE: msg = "B: TAKE RIFLE"; break;
 					default: msg = "B: TAKE AXE"; break;
 					}
 				}
