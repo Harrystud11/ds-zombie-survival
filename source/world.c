@@ -611,7 +611,7 @@ void drop_supplies(void)
 	}
 	/* extra med kit when the squad is hurt */
 	if (count_standing() < N_SURV || p->hp < p->maxhp / 2) {
-		if (find_free_spot(&x, &y, 30, 74)) spawn_pickup(P_MEDKIT, x, y);
+		if (find_free_spot(&x, &y, 30, 70)) spawn_pickup(P_MEDKIT, x, y);
 	}
 }
 
